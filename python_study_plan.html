@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python + Data Study Plan - 8 Weeks</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --accent: #38bdf8;
+            --green: #22c55e;
+            --yellow: #eab308;
+            --blue: #3b82f6;
+            --purple: #a855f7;
+            --red: #ef4444;
+            --border: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 { font-size: 2.2rem; color: var(--accent); margin-bottom: 8px; }
+        header p { color: var(--text-dim); font-size: 1.1rem; }
+        .progress-bar {
+            width: 100%; height: 8px; background: var(--border);
+            border-radius: 4px; margin-top: 20px; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--accent));
+            border-radius: 4px; transition: width 0.5s ease;
+        }
+        .progress-text { text-align: center; margin-top: 8px; color: var(--text-dim); font-size: 0.9rem; }
+
+        .nav-tabs {
+            display: flex; gap: 8px; padding: 20px 0; overflow-x: auto;
+            position: sticky; top: 140px; background: var(--bg); z-index: 90;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-tab {
+            padding: 10px 20px; border-radius: 8px; cursor: pointer;
+            background: var(--card); border: 1px solid var(--border);
+            color: var(--text-dim); font-weight: 600; white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .nav-tab:hover { background: var(--border); color: var(--text); }
+        .nav-tab.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+        .section { display: none; animation: fadeIn 0.3s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .phase-card {
+            background: var(--card); border-radius: 16px; padding: 28px;
+            margin-bottom: 24px; border: 1px solid var(--border);
+            border-left: 4px solid;
+        }
+        .phase-card.green { border-left-color: var(--green); }
+        .phase-card.yellow { border-left-color: var(--yellow); }
+        .phase-card.blue { border-left-color: var(--blue); }
+        .phase-card.purple { border-left-color: var(--purple); }
+
+        .phase-header {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+        }
+        .phase-icon {
+            width: 48px; height: 48px; border-radius: 12px; display: flex;
+            align-items: center; justify-content: center; font-size: 1.5rem;
+        }
+        .green .phase-icon { background: rgba(34,197,94,0.15); }
+        .yellow .phase-icon { background: rgba(234,179,8,0.15); }
+        .blue .phase-icon { background: rgba(59,130,246,0.15); }
+        .purple .phase-icon { background: rgba(168,85,247,0.15); }
+        .phase-title h2 { font-size: 1.4rem; }
+        .phase-title span { color: var(--text-dim); font-size: 0.9rem; }
+
+        .content-block { margin-bottom: 20px; }
+        .content-block h3 {
+            color: var(--accent); font-size: 1.1rem; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .content-block ul { list-style: none; padding-left: 0; }
+        .content-block li {
+            padding: 8px 0; padding-left: 28px; position: relative;
+            color: var(--text-dim); border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .content-block li:last-child { border-bottom: none; }
+        .content-block li::before {
+            content: "›"; position: absolute; left: 8px; color: var(--accent); font-weight: bold;
+        }
+
+        .checklist-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 0;
+            cursor: pointer; transition: opacity 0.2s;
+        }
+        .checklist-item:hover { opacity: 0.9; }
+        .checklist-item input[type="checkbox"] {
+            width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer;
+        }
+        .checklist-item.checked { text-decoration: line-through; opacity: 0.5; }
+        .checklist-item.checked span { color: var(--text-dim); }
+
+        .mini-project {
+            background: rgba(56,189,248,0.05); border: 1px dashed var(--accent);
+            border-radius: 12px; padding: 20px; margin-top: 16px;
+        }
+        .mini-project h4 { color: var(--accent); margin-bottom: 8px; }
+        .mini-project p { color: var(--text-dim); font-size: 0.95rem; }
+
+        .rules-card {
+            background: rgba(239,68,68,0.05); border: 1px solid rgba(239,68,68,0.2);
+            border-radius: 12px; padding: 24px;
+        }
+        .rules-card h3 { color: var(--red); margin-bottom: 16px; }
+        .rules-card li::before { color: var(--red); }
+
+        .daily-structure {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px; margin-top: 16px;
+        }
+        .time-block {
+            background: var(--card); border-radius: 12px; padding: 20px;
+            text-align: center; border: 1px solid var(--border);
+        }
+        .time-block .time { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+        .time-block .label { color: var(--text-dim); margin-top: 4px; }
+
+        .outcome-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px; margin-top: 16px;
+        }
+        .outcome-item {
+            background: var(--card); border-radius: 12px; padding: 20px;
+            border: 1px solid var(--border); display: flex; align-items: center; gap: 12px;
+        }
+        .outcome-item .check { color: var(--green); font-size: 1.3rem; }
+
+        .tracker-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+            margin-top: 20px;
+        }
+        .day-box {
+            aspect-ratio: 1; background: var(--card); border-radius: 8px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+            font-size: 0.8rem; padding: 4px;
+        }
+        .day-box:hover { border-color: var(--accent); }
+        .day-box.done { background: rgba(34,197,94,0.2); border-color: var(--green); }
+        .day-box.done .day-num { color: var(--green); }
+        .day-box .day-num { font-weight: bold; font-size: 1rem; }
+        .day-box .day-label { color: var(--text-dim); font-size: 0.7rem; }
+
+        .btn {
+            display: inline-block; padding: 12px 24px; border-radius: 8px;
+            background: var(--accent); color: var(--bg); font-weight: 600;
+            border: none; cursor: pointer; margin-top: 16px; transition: transform 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+
+        .code-block {
+            background: #0d1117; border-radius: 8px; padding: 16px;
+            font-family: 'Consolas', monospace; font-size: 0.9rem;
+            overflow-x: auto; margin: 12px 0; border: 1px solid #30363d;
+            color: #e6edf3;
+        }
+        .code-keyword { color: #ff7b72; }
+        .code-string { color: #a5d6ff; }
+        .code-func { color: #d2a8ff; }
+        .code-comment { color: #8b949e; }
+
+        .resource-link {
+            display: block; padding: 12px 16px; background: var(--card);
+            border-radius: 8px; margin-bottom: 8px; color: var(--accent);
+            text-decoration: none; border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .resource-link:hover { background: var(--border); }
+
+        footer {
+            text-align: center; padding: 40px; color: var(--text-dim);
+            border-top: 1px solid var(--border); margin-top: 40px;
+        }
+
+        @media print {
+            body { background: white; color: black; }
+            .nav-tabs, .progress-bar, .btn, footer { display: none; }
+            .section { display: block !important; page-break-inside: avoid; }
+            .phase-card { border: 1px solid #ccc; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📘 Python + Data Basics</h1>
+        <p>8-Week Study Plan — From Zero to Job-Ready</p>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">0% Complete</div>
+    </header>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showSection('overview')">Overview</div>
+            <div class="nav-tab" onclick="showSection('phase1')">Phase 1</div>
+            <div class="nav-tab" onclick="showSection('phase2')">Phase 2</div>
+            <div class="nav-tab" onclick="showSection('phase3')">Phase 3</div>
+            <div class="nav-tab" onclick="showSection('phase4')">Phase 4</div>
+            <div class="nav-tab" onclick="showSection('tracker')">Tracker</div>
+            <div class="nav-tab" onclick="showSection('rules')">Rules</div>
+        </div>
+
+        <!-- OVERVIEW -->
+        <div class="section active" id="overview">
+            <div class="phase-card green">
+                <div class="phase-header">
+                    <div class="phase-icon">🎯</div>
+                    <div class="phase-title">
+                        <h2>Goal</h2>
+                        <span>What you'll achieve in 8 weeks</span>
+                    </div>
+                </div>
+                <p>Build strong basics in <strong>Python</strong>, <strong>data handling</strong>, and <strong>SQL</strong> so you can move toward data science and freelancing.</p>
+            </div>
+
+            <div class="phase-card" style="border-left-color: var(--accent);">
+                <div class="phase-header">
+                    <div class="phase-icon" style="background: rgba(56,189,248,0.15);">📅</div>
+                    <div class="phase-title">
+                        <h2>Daily Structure</h2>
+                        <span>Recommended daily time split</span>
+                    </div>
+                </div>
+                <div class="daily-structure">
+                    <div class="time-block">
+                        <div class="time">30-40m</div>
+                        <div class="label">Learning</div>
+                    </div>
+                    <div class="time-block">
+                        <div class="time">30-50m</div>
+                        <div class="label">Practice</div>
+                    </div>
+                    <div class="time-block">
+                        <div class="time">5-10m</div>
+                        <div class="label">Revision</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phase-card purple">
+                <div class="phase-header">
+                    <div class="phase-icon">🏆</div>
+                    <div class="phase-title">
+                        <h2>Final Outcome (8 Weeks)</h2>
+                        <span>By the end of this plan you will:</span>
+                    </div>
+                </div>
+                <div class="outcome-grid">
+                    <div class="outcome-item"><span class="check">✓</span> Write basic Python confidently</div>
+                    <div class="outcome-item"><span class="check">✓</span> Solve simple coding problems</div>
+                    <div class="outcome-item"><span class="check">✓</span> Understand basic data handling</div>
+                    <div class="outcome-item"><span class="check">✓</span> Use SQL basics</div>
+                    <div class="outcome-item"><span class="check">✓</span> Build small projects</div>
+                    <div class="outcome-item"><span class="check">✓</span> Be ready for internships / freelancing entry level</div>
+                </div>
+            </div>
+
+            <div class="phase-card" style="border-left-color: var(--yellow);">
+                <div class="phase-header">
+                    <div class="phase-icon" style="background: rgba(234,179,8,0.15);">📚</div>
+                    <div class="phase-title">
+                        <h2>Quick Navigation</h2>
+                        <span>Jump to any phase</span>
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(2,1fr); gap:12px;">
+                    <a href="#" onclick="showSection('phase1'); return false;" class="resource-link">🟢 Phase 1: Python Foundation (Week 1-2)</a>
+                    <a href="#" onclick="showSection('phase2'); return false;" class="resource-link">🟡 Phase 2: Problem Solving (Week 3-4)</a>
+                    <a href="#" onclick="showSection('phase3'); return false;" class="resource-link">🔵 Phase 3: Data Basics (Week 5-6)</a>
+                    <a href="#" onclick="showSection('phase4'); return false;" class="resource-link">🟣 Phase 4: SQL + Final Project (Week 7-8)</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 1 -->
+        <div class="section" id="phase1">
+            <div class="phase-card green">
+                <div class="phase-header">
+                    <div class="phase-icon">🟢</div>
+                    <div class="phase-title">
+                        <h2>Phase 1: Python Foundation</h2>
+                        <span>Week 1 – 2</span>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>📖 Learn</h3>
+                    <ul>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Variables and data types</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Input and output</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>If-else conditions</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Loops (for, while)</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Basic functions</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>💪 Practice</h3>
+                    <ul>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Even/odd number checker</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Largest of 3 numbers</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Multiplication table</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Sum of list</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="mini-project">
+                    <h4>🚀 Mini Project</h4>
+                    <p>Build a <strong>Calculator</strong> or a <strong>Number Guessing Game</strong></p>
+                    <div class="code-block">
+<span class="code-comment"># Example: Number Guessing Game</span>
+<span class="code-keyword">import</span> random
+
+number = random.randint(<span class="code-string">1</span>, <span class="code-string">100</span>)
+guesses = <span class="code-string">0</span>
+
+<span class="code-keyword">while</span> <span class="code-keyword">True</span>:
+    guess = <span class="code-func">int</span>(<span class="code-func">input</span>(<span class="code-string">"Guess the number (1-100): "</span>))
+    guesses += <span class="code-string">1</span>
+    <span class="code-keyword">if</span> guess < number:
+        <span class="code-func">print</span>(<span class="code-string">"Too low!"</span>)
+    <span class="code-keyword">elif</span> guess > number:
+        <span class="code-func">print</span>(<span class="code-string">"Too high!"</span>)
+    <span class="code-keyword">else</span>:
+        <span class="code-func">print</span>(<span class="code-string">f"Correct! You guessed it in {guesses} tries."</span>)
+        <span class="code-keyword">break</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 2 -->
+        <div class="section" id="phase2">
+            <div class="phase-card yellow">
+                <div class="phase-header">
+                    <div class="phase-icon">🟡</div>
+                    <div class="phase-title">
+                        <h2>Phase 2: Python Problem Solving</h2>
+                        <span>Week 3 – 4</span>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>📖 Learn</h3>
+                    <ul>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Lists, tuples, dictionaries</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>String operations</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Functions (deeper understanding)</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>File handling basics</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>💪 Practice</h3>
+                    <ul>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>10-15 small coding problems per week</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Reverse a string</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Count word frequency</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Find duplicates in a list</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Read/write files</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="mini-project">
+                    <h4>🚀 Mini Project</h4>
+                    <p>Build an <strong>Expense Tracker (CLI app)</strong> or a <strong>Student Marks System</strong></p>
+                    <div class="code-block">
+<span class="code-comment"># Example: Expense Tracker</span>
+<span class="code-keyword">def</span> <span class="code-func">add_expense</span>(expenses):
+    item = <span class="code-func">input</span>(<span class="code-string">"Item: "</span>)
+    amount = <span class="code-func">float</span>(<span class="code-func">input</span>(<span class="code-string">"Amount: "</span>))
+    expenses.append({<span class="code-string">"item"</span>: item, <span class="code-string">"amount"</span>: amount})
+    <span class="code-func">print</span>(<span class="code-string">"Added!"</span>)
+
+<span class="code-keyword">def</span> <span class="code-func">show_total</span>(expenses):
+    total = <span class="code-func">sum</span>(e[<span class="code-string">"amount"</span>] <span class="code-keyword">for</span> e <span class="code-keyword">in</span> expenses)
+    <span class="code-func">print</span>(<span class="code-string">f"Total spent: ${total:.2f}"</span>)
+
+expenses = []
+<span class="code-keyword">while</span> <span class="code-keyword">True</span>:
+    <span class="code-func">print</span>(<span class="code-string">"1. Add  2. Total  3. Exit"</span>)
+    choice = <span class="code-func">input</span>(<span class="code-string">"Choice: "</span>)
+    <span class="code-keyword">if</span> choice == <span class="code-string">"1"</span>: <span class="code-func">add_expense</span>(expenses)
+    <span class="code-keyword">elif</span> choice == <span class="code-string">"2"</span>: <span class="code-func">show_total</span>(expenses)
+    <span class="code-keyword">else</span>: <span class="code-keyword">break</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 3 -->
+        <div class="section" id="phase3">
+            <div class="phase-card blue">
+                <div class="phase-header">
+                    <div class="phase-icon">🔵</div>
+                    <div class="phase-title">
+                        <h2>Phase 3: Data Basics</h2>
+                        <span>Week 5 – 6</span>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>📖 Learn</h3>
+                    <ul>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Excel basics</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Python libraries: pandas, numpy (basic use)</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Loading data</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Cleaning data</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Basic analysis (sum, average, filtering)</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>💪 Practice</h3>
+                    <ul>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Load a CSV file with pandas</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Filter rows by condition</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Calculate average/mean of a column</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Handle missing values</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="mini-project">
+                    <h4>🚀 Mini Project</h4>
+                    <p>Build a <strong>Student Marks Analysis</strong> or an <strong>Expense Analysis System</strong></p>
+                    <div class="code-block">
+<span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
+
+<span class="code-comment"># Load data</span>
+df = pd.read_csv(<span class="code-string">"students.csv"</span>)
+
+<span class="code-comment"># Basic analysis</span>
+<span class="code-func">print</span>(<span class="code-string">"Average marks:"</span>, df[<span class="code-string">"marks"</span>].mean())
+<span class="code-func">print</span>(<span class="code-string">"Top students:"</span>)
+<span class="code-func">print</span>(df[df[<span class="code-string">"marks"</span>] > <span class="code-string">80</span>])
+
+<span class="code-comment"># Save cleaned data</span>
+df_clean = df.dropna()
+df_clean.to_csv(<span class="code-string">"students_clean.csv"</span>, index=<span class="code-keyword">False</span>)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 4 -->
+        <div class="section" id="phase4">
+            <div class="phase-card purple">
+                <div class="phase-header">
+                    <div class="phase-icon">🟣</div>
+                    <div class="phase-title">
+                        <h2>Phase 4: SQL + Final Project</h2>
+                        <span>Week 7 – 8</span>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>📖 Learn</h3>
+                    <ul>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>SELECT</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>WHERE</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>ORDER BY</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>GROUP BY</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>JOIN (basic idea)</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>💪 Practice</h3>
+                    <ul>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Simple SQL queries daily</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Filter records with WHERE</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Sort results with ORDER BY</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Group data with GROUP BY</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Combine tables with JOIN</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="mini-project">
+                    <h4>🚀 Final Project</h4>
+                    <p>Data analysis project using <strong>Python + SQL</strong></p>
+                    <p style="margin-top:8px; color:var(--text-dim);">Examples:</p>
+                    <ul style="margin-top:8px;">
+                        <li>Expense Report System</li>
+                        <li>Student Performance Analyzer</li>
+                    </ul>
+                    <div class="code-block">
+<span class="code-comment"># Example: Python + SQLite</span>
+<span class="code-keyword">import</span> sqlite3
+
+conn = sqlite3.connect(<span class="code-string">"data.db"</span>)
+cursor = conn.cursor()
+
+<span class="code-comment"># Query</span>
+cursor.execute(<span class="code-string">"""
+    SELECT name, AVG(marks) as avg_marks
+    FROM students
+    GROUP BY class
+    ORDER BY avg_marks DESC
+"""</span>)
+
+<span class="code-keyword">for</span> row <span class="code-keyword">in</span> cursor.fetchall():
+    <span class="code-func">print</span>(<span class="code-string">f"{row[0]}: {row[1]:.2f}"</span>)
+
+conn.close()
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRACKER -->
+        <div class="section" id="tracker">
+            <div class="phase-card" style="border-left-color: var(--accent);">
+                <div class="phase-header">
+                    <div class="phase-icon" style="background: rgba(56,189,248,0.15);">📊</div>
+                    <div class="phase-title">
+                        <h2>56-Day Tracker</h2>
+                        <span>Click days to mark them complete</span>
+                    </div>
+                </div>
+                <div class="tracker-grid" id="trackerGrid"></div>
+                <button class="btn btn-secondary" onclick="resetTracker()">Reset Tracker</button>
+            </div>
+
+            <div class="phase-card green">
+                <div class="phase-header">
+                    <div class="phase-icon">✅</div>
+                    <div class="phase-title">
+                        <h2>Weekly Checklist</h2>
+                        <span>Mark off each week as you complete it</span>
+                    </div>
+                </div>
+                <div class="content-block">
+                    <ul>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Week 1: Variables, I/O, Conditions, Loops</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Week 2: Functions, Mini Project</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Week 3: Lists, Tuples, Dictionaries</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Week 4: File Handling, 10-15 Problems</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Week 5: Pandas, NumPy Basics</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Week 6: Data Cleaning, Analysis</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Week 7: SQL SELECT, WHERE, JOIN</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Week 8: Final Project + Portfolio</span></label></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- RULES -->
+        <div class="section" id="rules">
+            <div class="rules-card">
+                <h3>⚠️ Rules (Very Important)</h3>
+                <ul>
+                    <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>No switching between multiple courses</span></label></li>
+                    <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>No skipping practice</span></label></li>
+                    <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>No passive watching only</span></label></li>
+                    <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Phone away during study time</span></label></li>
+                    <li><label class="checklist-item"><input type="checkbox" onchange="updateProgress()"> <span>Consistency > motivation</span></label></li>
+                </ul>
+            </div>
+
+            <div class="phase-card" style="border-left-color: var(--green); margin-top: 24px;">
+                <div class="phase-header">
+                    <div class="phase-icon" style="background: rgba(34,197,94,0.15);">💡</div>
+                    <div class="phase-title">
+                        <h2>Study Tips</h2>
+                        <span>Maximize your learning</span>
+                    </div>
+                </div>
+                <div class="content-block">
+                    <ul>
+                        <li>Code along with every tutorial — don't just watch</li>
+                        <li>Take notes in your own words</li>
+                        <li>Review yesterday's code before starting new topics</li>
+                        <li>Build something small every day, even if it's just 10 lines</li>
+                        <li>Explain concepts out loud to yourself</li>
+                        <li>Use Stack Overflow and documentation when stuck</li>
+                        <li>Join a community (Discord, Reddit r/learnpython)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="phase-card" style="border-left-color: var(--yellow); margin-top: 24px;">
+                <div class="phase-header">
+                    <div class="phase-icon" style="background: rgba(234,179,8,0.15);">🔗</div>
+                    <div class="phase-title">
+                        <h2>Recommended Resources</h2>
+                        <span>Free resources to supplement this plan</span>
+                    </div>
+                </div>
+                <div class="content-block">
+                    <a href="https://docs.python.org/3/tutorial/" target="_blank" class="resource-link">📘 Python Official Tutorial</a>
+                    <a href="https://www.w3schools.com/python/" target="_blank" class="resource-link">🌐 W3Schools Python</a>
+                    <a href="https://pandas.pydata.org/docs/getting_started/index.html" target="_blank" class="resource-link">📊 Pandas Getting Started</a>
+                    <a href="https://sqlbolt.com/" target="_blank" class="resource-link">🗄️ SQLBolt (Interactive SQL)</a>
+                    <a href="https://leetcode.com/problemset/" target="_blank" class="resource-link">🏆 LeetCode Practice Problems</a>
+                    <a href="https://www.hackerrank.com/domains/python" target="_blank" class="resource-link">💻 HackerRank Python</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Python + Data Study Plan — Built for consistency. No shortcuts.</p>
+        <p style="margin-top:8px; font-size:0.85rem;">Progress saves automatically in your browser.</p>
+    </footer>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked');
+            const pct = Math.round((checked.length / checkboxes.length) * 100);
+            document.getElementById('progressFill').style.width = pct + '%';
+            document.getElementById('progressText').textContent = pct + '% Complete (' + checked.length + '/' + checkboxes.length + ')';
+
+            // Save to localStorage
+            const states = Array.from(checkboxes).map(cb => cb.checked);
+            localStorage.setItem('studyPlanProgress', JSON.stringify(states));
+
+            // Visual feedback
+            checkboxes.forEach(cb => {
+                cb.closest('.checklist-item')?.classList.toggle('checked', cb.checked);
+            });
+        }
+
+        // Load progress
+        function loadProgress() {
+            const saved = localStorage.getItem('studyPlanProgress');
+            if (saved) {
+                const states = JSON.parse(saved);
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach((cb, i) => {
+                    if (states[i] !== undefined) cb.checked = states[i];
+                });
+                updateProgress();
+            }
+        }
+
+        // Build tracker grid
+        function buildTracker() {
+            const grid = document.getElementById('trackerGrid');
+            const savedDays = JSON.parse(localStorage.getItem('studyPlanDays') || '[]');
+            const weeks = ['W1','W2','W3','W4','W5','W6','W7','W8'];
+
+            for (let d = 1; d <= 56; d++) {
+                const day = document.createElement('div');
+                day.className = 'day-box' + (savedDays.includes(d) ? ' done' : '');
+                day.innerHTML = `<div class="day-num">${d}</div><div class="day-label">D${d}</div>`;
+                day.onclick = () => {
+                    day.classList.toggle('done');
+                    const idx = savedDays.indexOf(d);
+                    if (idx > -1) savedDays.splice(idx, 1);
+                    else savedDays.push(d);
+                    localStorage.setItem('studyPlanDays', JSON.stringify(savedDays));
+                    updateProgress();
+                };
+                grid.appendChild(day);
+            }
+        }
+
+        function resetTracker() {
+            if (confirm('Reset all progress?')) {
+                localStorage.removeItem('studyPlanProgress');
+                localStorage.removeItem('studyPlanDays');
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                document.querySelectorAll('.day-box').forEach(d => d.classList.remove('done'));
+                updateProgress();
+            }
+        }
+
+        // Init
+        buildTracker();
+        loadProgress();
+    </script>
+</body>
+</html>
